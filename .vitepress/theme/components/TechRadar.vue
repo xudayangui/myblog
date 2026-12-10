@@ -153,7 +153,7 @@ function scrollToList() {
       <p class="radar-intro">从技术社区与代码仓库聚合的近期好文与热门项目。只看元数据，点击标题跳转原文——尊重每一位作者的创作。</p>
       <div class="radar-sync">
         <span class="sync-dot"></span>
-        已聚合 <b>{{ feeds.items.length }}</b> 条 &nbsp;·&nbsp; 更新于 {{ fetchedDate }}
+        <span>已聚合 <b>{{ feeds.items.length }}</b> 条 · 更新于 {{ fetchedDate }}</span>
       </div>
     </header>
 
@@ -254,7 +254,7 @@ function scrollToList() {
 .radar-eyebrow {
   margin: 0 0 var(--yh-s5);
   font-family: var(--yh-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   color: var(--yh-accent);
   text-transform: uppercase;
@@ -273,7 +273,7 @@ function scrollToList() {
 .radar-sync {
   display: flex; align-items: center; gap: var(--yh-s2);
   margin-top: var(--yh-s5);
-  font-family: var(--yh-font-mono); font-size: 0.72rem; color: var(--yh-n2);
+  font-family: var(--yh-font-mono); font-size: 0.75rem; color: var(--yh-n2);
 }
 .radar-sync b { color: var(--yh-accent); font-weight: 500; }
 .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--yh-accent); }
@@ -294,7 +294,7 @@ function scrollToList() {
 .radar-cat:hover { color: var(--yh-accent); background: var(--yh-surface-1); }
 .radar-cat.active { color: var(--yh-accent); font-weight: 600; background: var(--yh-surface-1); }
 .radar-cat-sep { width: 1px; align-self: stretch; margin: 8px 6px; background: var(--yh-surface-3); }
-.cat-count { font-family: var(--yh-font-mono); font-size: 0.68rem; color: var(--yh-n2); margin-left: 2px; }
+.cat-count { font-family: var(--yh-font-mono); font-size: 0.75rem; color: var(--yh-n2); margin-left: 2px; }
 .radar-cat.active .cat-count { color: var(--yh-accent); }
 
 /* 工具栏 */
@@ -305,7 +305,7 @@ function scrollToList() {
 }
 .radar-filters { display: flex; flex-wrap: wrap; gap: var(--yh-s2); }
 .radar-filter {
-  font-family: var(--yh-font-mono); font-size: 0.7rem; padding: 5px 10px;
+  font-family: var(--yh-font-mono); font-size: 0.75rem; padding: 5px 10px;
   border: 1px solid var(--yh-surface-3); border-radius: 2px;
   background: transparent; color: var(--yh-n3); cursor: pointer;
   transition: color 0.2s, border-color 0.2s, background 0.2s;
@@ -315,27 +315,28 @@ function scrollToList() {
 html.dark .radar-filter.active { color: #1a1416; }
 .filter-count { opacity: 0.65; margin-left: 3px; }
 .radar-tools { display: flex; align-items: center; gap: var(--yh-s3); }
-.radar-sort { display: inline-flex; border: 1px solid var(--yh-surface-3); border-radius: 2px; overflow: hidden; }
+.radar-sort { display: inline-flex; height: 32px; box-sizing: border-box; border: 1px solid var(--yh-surface-3); border-radius: 2px; overflow: hidden; }
 .radar-sort button {
-  font-size: 0.74rem; padding: 6px 12px; border: 0; background: transparent;
+  font-size: 0.75rem; padding: 0 12px; border: 0; background: transparent;
   color: var(--yh-n3); cursor: pointer; transition: color 0.2s, background 0.2s;
 }
 .radar-sort button + button { border-left: 1px solid var(--yh-surface-3); }
 .radar-sort button.active { color: var(--yh-accent); background: var(--yh-surface-1); font-weight: 600; }
 .radar-search {
   display: inline-flex; align-items: center; gap: var(--yh-s2);
-  padding: 6px 10px; border: 1px solid var(--yh-surface-3); border-radius: 2px;
+  height: 32px; box-sizing: border-box;
+  padding: 0 10px; border: 1px solid var(--yh-surface-3); border-radius: 2px;
   font-family: var(--yh-font-mono);
 }
 .radar-search > span { color: var(--yh-accent); }
 .radar-search input {
-  border: 0; outline: 0; background: transparent;
+  border: 0; outline: 0; background: transparent; padding: 0; height: 100%; appearance: none;
   color: var(--yh-n5); font-family: var(--yh-font-mono); font-size: 0.75rem; width: 120px;
 }
 .radar-search input::placeholder { color: var(--yh-n2); }
 
 .radar-list-anchor { scroll-margin-top: 20px; }
-.radar-result-count { margin: var(--yh-s4) 0 0; font-family: var(--yh-font-mono); font-size: 0.72rem; color: var(--yh-n2); }
+.radar-result-count { margin: var(--yh-s4) 0 0; font-family: var(--yh-font-mono); font-size: 0.75rem; color: var(--yh-n2); }
 .radar-result-count b { color: var(--yh-accent); font-weight: 500; }
 
 /* 宽松单列信息流 */
@@ -350,16 +351,16 @@ html.dark .radar-filter.active { color: #1a1416; }
 .radar-card-body { flex: 1; min-width: 0; }
 .radar-card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--yh-s3); margin-bottom: var(--yh-s3); }
 .radar-source {
-  font-family: var(--yh-font-mono); font-size: 0.66rem; padding: 2px 8px;
+  font-family: var(--yh-font-mono); font-size: 0.75rem; padding: 2px 8px;
   border-radius: 2px; background: var(--yh-surface-2);
   color: var(--yh-n4); font-weight: 500; border: 1px solid var(--yh-surface-3);
 }
-.radar-date { font-family: var(--yh-font-mono); font-size: 0.7rem; color: var(--yh-n2); }
-.repo-star { font-family: var(--yh-font-mono); font-size: 0.7rem; color: var(--yh-n4); font-weight: 600; }
-.repo-lang { font-family: var(--yh-font-mono); font-size: 0.68rem; color: var(--yh-n3); display: inline-flex; align-items: center; gap: 4px; }
+.radar-date { font-family: var(--yh-font-mono); font-size: 0.75rem; color: var(--yh-n2); }
+.repo-star { font-family: var(--yh-font-mono); font-size: 0.75rem; color: var(--yh-n4); font-weight: 600; }
+.repo-lang { font-family: var(--yh-font-mono); font-size: 0.75rem; color: var(--yh-n3); display: inline-flex; align-items: center; gap: 4px; }
 .lang-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; opacity: 0.75; }
 .radar-card-title {
-  margin: 0 0 var(--yh-s2); font-family: var(--yh-font-serif); font-size: 1.18rem;
+  margin: 0 0 var(--yh-s2); padding: 0; border: 0; letter-spacing: normal; font-family: var(--yh-font-serif); font-size: 1.18rem;
   font-weight: 500; line-height: 1.5; color: var(--yh-n6); transition: color 0.2s ease;
 }
 .radar-card:hover .radar-card-title { color: var(--yh-accent); }
@@ -390,7 +391,7 @@ html.dark .radar-pagination button.active { color: #1a1416; }
 .radar-pagination button:disabled { opacity: 0.35; cursor: not-allowed; }
 .page-ellipsis { color: var(--yh-n2); padding: 0 2px; font-family: var(--yh-font-mono); }
 
-.radar-footnote { margin-top: var(--yh-s16); padding-top: var(--yh-s5); border-top: 1px solid var(--yh-surface-3); font-size: 0.74rem; line-height: 1.8; color: var(--yh-n2); }
+.radar-footnote { margin-top: var(--yh-s16); padding-top: var(--yh-s5); border-top: 1px solid var(--yh-surface-3); font-size: 0.75rem; line-height: 1.8; color: var(--yh-n2); }
 .radar-footnote p { margin: 0; }
 .radar-footnote code { font-family: var(--yh-font-mono); color: var(--yh-accent); }
 

@@ -31,9 +31,8 @@ export default defineConfig({
     ['meta', { name: 'description', content: 'Dayangui 的前端技术博客，记录 JavaScript、Vue 与前端工程实践' }]
   ],
   transformPageData(pageData) {
-    // 文章详情页进入阅读模式：关闭右侧大纲，专注长文阅读
+    // 文章详情页：关闭左侧栏，保留右侧大纲（宽屏显示目录）
     if (pageData.relativePath.startsWith('docs/') && pageData.relativePath.endsWith('.md')) {
-      pageData.frontmatter.aside = false
       pageData.frontmatter.sidebar = false
       // 构建期读取源文件统计字数，注入到 frontmatter（组件直接读取，避免路由匹配问题）
       try {
@@ -54,10 +53,6 @@ export default defineConfig({
       { text: '标签', link: '/tags' },
       { text: '技术雷达', link: '/radar' },
       { text: 'GitHub', link: 'https://github.com/xudayangui' }
-    ],
-    sidebar: [
-      { text: 'JavaScript', link: '/docs/javascript/1' },
-      { text: 'Vue', link: '/docs/vue/Vue' }
     ],
     outline: { label: '本页目录', level: 'deep' },
     docFooter: { prev: false, next: false },

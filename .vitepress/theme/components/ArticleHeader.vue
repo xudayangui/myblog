@@ -80,7 +80,7 @@ function tagUrl(tag: string) {
   flex-wrap: wrap;
   gap: var(--yh-s3);
   font-family: var(--yh-font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--yh-n2);
 }
@@ -91,7 +91,7 @@ function tagUrl(tag: string) {
 .article-tags { display: flex; flex-wrap: wrap; gap: var(--yh-s2); }
 .article-tag {
   font-family: var(--yh-font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--yh-n3);
   padding: 2px 8px;
   border: 1px solid var(--yh-surface-3);

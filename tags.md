@@ -2,6 +2,9 @@
 title: 标签
 description: 按标签浏览全部文章
 sidebar: false
+aside: false
+editLink: false
+lastUpdated: false
 ---
 
 <script setup>
@@ -22,7 +25,11 @@ const groups = computed(() => {
 
 # 标签
 
-<div v-for="[tag, list] in groups" :key="tag" :id="tag" style="margin-bottom: 32px">
+<nav class="index-bar tag-cloud" aria-label="标签索引">
+  <a v-for="[tag, list] in groups" :key="tag" class="post-tag" :href="'#' + encodeURIComponent(tag)">{{ tag }} · {{ list.length }}</a>
+</nav>
+
+<div v-for="[tag, list] in groups" :key="tag" :id="tag">
   <div class="archive-year">{{ tag }} <span class="count">· {{ list.length }} 篇</span></div>
   <a v-for="post in list" :key="post.url" :href="post.url" class="post-item">
     <time>{{ post.date }}</time>

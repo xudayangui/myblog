@@ -61,7 +61,7 @@ a.pager-item:hover { border-color: var(--yh-accent-line); background: var(--yh-s
 .pager-empty { border: 0; background: transparent; }
 .pager-label {
   font-family: var(--yh-font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--yh-accent);
 }

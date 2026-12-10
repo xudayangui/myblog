@@ -58,7 +58,7 @@ const related = computed(() => {
 .related-head { margin-bottom: var(--yh-s6); }
 .related-kicker {
   font-family: var(--yh-font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--yh-accent);
 }
@@ -88,7 +88,7 @@ const related = computed(() => {
 .related-card:hover { border-color: var(--yh-accent-line); background: var(--yh-surface-1); }
 .related-cat {
   font-family: var(--yh-font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--yh-accent);
 }

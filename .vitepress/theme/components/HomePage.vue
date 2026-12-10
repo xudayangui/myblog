@@ -15,7 +15,7 @@ const sections = [
     k: '01 / FRONTEND',
     title: '前端',
     desc: 'JavaScript、Vue、React 与 CSS，从语言原理到工程实践',
-    link: '/categories#JavaScript',
+    link: '/categories#前端',
     count: () => posts.filter((p: any) => ['JavaScript', 'Vue', 'React', 'CSS'].includes(p.categories[0])).length
   },
   {
@@ -31,22 +31,35 @@ const sections = [
     desc: '大模型原理、Prompt、RAG 与 Agent 的学习手记',
     link: '/categories#人工智能',
     count: () => posts.filter((p: any) => p.categories[0] === '人工智能').length
+  },
+  {
+    k: '04 / TOOLS',
+    title: '工具',
+    desc: 'Git、Docker、终端与 macOS 效率工具的使用心得',
+    link: '/categories#工具',
+    count: () => posts.filter((p: any) => !['JavaScript', 'Vue', 'React', 'CSS', '后端', 'Node.js', '人工智能'].includes(p.categories[0])).length
   }
 ]
 
 function shortDate(date: string) {
   return String(date).slice(0, 10).replaceAll('-', '.')
 }
+// 摘要：只取 excerpt 里的段落文字（跳过代码块/标题/表格），解码实体后按字截断
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' }
 function summary(post: any) {
-  const raw = String(post.excerpt || '')
-  return raw
+  const html = String(post.excerpt || '').replace(/<pre[\s\S]*?<\/pre>/g, '')
+  const paras = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1])
+  const text = paras.join(' ')
     .replace(/<[^>]*>/g, '')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`>~#|]/g, '')
+    .replace(/&(#?\w+);/g, (s, k) => ENTITIES[k] ?? (k.startsWith('#') ? String.fromCharCode(Number(k.slice(1))) : s))
     .replace(/\s+/g, ' ')
     .trim()
-    .slice(0, 72)
+  const chars = [...text]
+  if (chars.length <= 72) return text
+  let cut = chars.slice(0, 72).join('')
+  // 截断点落在英文单词中间时，退回到单词前，避免出现 “Postgr…”
+  if (/[\w]$/.test(cut) && /^[\w]/.test(chars[72])) cut = cut.replace(/[\w.-]+$/, '')
+  return cut.replace(/[，。、；：,.;:\s]+$/, '') + '…'
 }
 </script>
 
@@ -106,7 +119,7 @@ function summary(post: any) {
 
     <!-- 栏目导航 -->
     <section class="yh-sections">
-      <div class="yh-label"><span>栏目 / Columns</span><span class="hint">03</span></div>
+      <div class="yh-label"><span>栏目 / Columns</span><span class="hint">{{ String(sections.length).padStart(2, '0') }}</span></div>
       <div class="yh-section-grid">
         <a v-for="sec in sections" :key="sec.k" :href="withBase(sec.link)" class="yh-section-card">
           <span class="k">{{ sec.k }}</span>
@@ -124,11 +137,5 @@ function summary(post: any) {
       <span class="go">VIEW →</span>
     </a>
 
-    <!-- 版权页 -->
-    <footer class="yh-colophon">
-      <span>Dayangui · 前端技术手记</span>
-      <span>Set in Serif &amp; Sans · VitePress</span>
-      <a href="https://github.com/xudayangui" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-    </footer>
   </div>
 </template>

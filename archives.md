@@ -2,6 +2,9 @@
 title: 归档
 description: 按时间回顾全部文章
 sidebar: false
+aside: false
+editLink: false
+lastUpdated: false
 ---
 
 <script setup>
